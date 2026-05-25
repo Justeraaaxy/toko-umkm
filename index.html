@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>TokoKu – Belanja UMKM Lokal</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="nav-inner">
+    <div class="logo">Toko<span>Ku</span></div>
+    <div class="nav-links">
+      <a href="#produk">Produk</a>
+      <a href="#tentang">Tentang</a>
+    </div>
+    <div class="nav-actions">
+      <button class="cart-btn" onclick="toggleCart()">
+        🛒 <span class="cart-count" id="cartCount">0</span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <p class="hero-tag">🌿 Produk Lokal Terbaik</p>
+    <h1>Belanja <em>UMKM</em><br/>Indonesia</h1>
+    <p class="hero-sub">Dukung pengusaha lokal dengan setiap pembelian. Produk berkualitas, harga bersahabat.</p>
+    <a href="#produk" class="btn-primary">Lihat Produk</a>
+  </div>
+  <div class="hero-visual">
+    <div class="hero-badge">⭐ 4.9 Rating</div>
+    <div class="hero-blob"></div>
+    <div class="floating-card card-1">🍃 Organik</div>
+    <div class="floating-card card-2">🚚 Free Ongkir</div>
+    <div class="floating-card card-3">💳 Bayar Aman</div>
+  </div>
+</section>
+
+<!-- KATEGORI -->
+<section class="kategori">
+  <div class="container">
+    <div class="kategori-list">
+      <button class="kat-btn active" onclick="filterKategori('semua', this)">Semua</button>
+      <button class="kat-btn" onclick="filterKategori('makanan', this)">🍱 Makanan</button>
+      <button class="kat-btn" onclick="filterKategori('minuman', this)">🍵 Minuman</button>
+      <button class="kat-btn" onclick="filterKategori('kerajinan', this)">🧶 Kerajinan</button>
+      <button class="kat-btn" onclick="filterKategori('fashion', this)">👗 Fashion</button>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUK -->
+<section class="produk-section" id="produk">
+  <div class="container">
+    <div class="section-header">
+      <h2>Produk Pilihan</h2>
+      <p>Dipilih langsung dari pengusaha lokal terpercaya</p>
+    </div>
+    <div class="produk-grid" id="produkGrid"></div>
+  </div>
+</section>
+
+<!-- CART SIDEBAR -->
+<div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+<div class="cart-sidebar" id="cartSidebar">
+  <div class="cart-header">
+    <h3>🛒 Keranjang Belanja</h3>
+    <button onclick="toggleCart()">✕</button>
+  </div>
+  <div class="cart-items" id="cartItems">
+    <div class="cart-empty">Keranjang masih kosong 😢</div>
+  </div>
+  <div class="cart-footer" id="cartFooter" style="display:none">
+    <div class="cart-total">
+      <span>Total:</span>
+      <strong id="cartTotal">Rp 0</strong>
+    </div>
+    <button class="btn-checkout" onclick="checkout()">Checkout Sekarang</button>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<!-- TENTANG -->
+<section class="tentang" id="tentang">
+  <div class="container tentang-inner">
+    <div class="tentang-text">
+      <h2>Kenapa <em>TokoKu?</em></h2>
+      <p>Kami hadir untuk membantu UMKM Indonesia menjangkau lebih banyak pembeli. Setiap produk dikurasi langsung dari pengusaha lokal yang berdedikasi.</p>
+      <ul class="tentang-list">
+        <li>✅ 500+ UMKM terdaftar</li>
+        <li>✅ Pembayaran aman & terenkripsi</li>
+        <li>✅ Gratis ongkir pembelian pertama</li>
+        <li>✅ Garansi uang kembali 7 hari</li>
+      </ul>
+    </div>
+    <div class="tentang-stats">
+      <div class="stat"><strong>10rb+</strong><span>Produk</span></div>
+      <div class="stat"><strong>500+</strong><span>UMKM</span></div>
+      <div class="stat"><strong>50rb+</strong><span>Pembeli</span></div>
+      <div class="stat"><strong>4.9⭐</strong><span>Rating</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="logo">Toko<span>Ku</span></div>
+    <p>© 2024 TokoKu – Dukung UMKM Lokal Indonesia 🇮🇩</p>
+    <p style="margin-top:8px;font-size:12px;opacity:0.5">Built by Muhammad Kevin Nurmediana</p>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
